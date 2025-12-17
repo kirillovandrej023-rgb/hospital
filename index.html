@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whitesquare Grid Layout</title>
+    <style>
+       
+        :root {
+            --primary-blue: #f84141d8;
+            --text-dark: #060906;
+            --text-light: #0a0a12;
+            --bg-gray: hsl(60, 2%, 24%);
+            --footer-bg: #555457; 
+            --container-width: 980px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f3eedfe0;
+            color: var(--text-dark);
+            line-height: 1.5;
+            font-size: 12px;
+            background-image: radial-gradient(hsl(0, 10%, 81%) 1px, transparent 1px);
+            background-size: 20px 20px; 
+        }
+
+        
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 15px;
+            background-color: transparent;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; background: #d5cbcb; }
+
+        
+        h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+        }
+        
+        h3::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary-blue);
+            margin-right: 8px;
+        }
+
+        p { margin-bottom: 10px; color: #373734; text-align: justify; }
+        
+        .read-more {
+            color: var(--text-dark);
+            text-decoration: underline;
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        
+        header {
+            padding: 30px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(207, 234, 241, 0.658); 
+        }
+
+        .logo {
+            font-size: 24px;
+            color: #737663;
+            display: flex;
+            align-items: center;
+        }
+        .logo-box {
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+        }
+
+        .search-bar {
+            display: flex;
+        }
+        .search-bar input {
+            padding: 5px;
+            border: 1px solid #060b0f;
+            background: #fefefe;
+        }
+        .search-bar button {
+            background: var(--primary-blue);
+            color: rgb(10, 212, 253);
+            border: none;
+            padding: 5px 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        
+        nav {
+            background-color: #b9e9f2;
+            border-bottom: 1px solid #b3b3b8;
+        }
+        
+        nav ul {
+            display: flex;
+        }
+
+        nav li {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        nav a {
+            display: block;
+            padding: 15px 0;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: #797575;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav li:first-child a, nav a:hover {
+            background-color: var(--primary-blue);
+            color: rgb(32, 33, 36);
+        }
+
+        
+        .hero {
+            background-color: #ffffff;
+            height: 300px;
+            margin-bottom: 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: normal;
+            color: #050404;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .hero h1 span { color: #888; }
+        
+        .hero-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: #666161;
+            border-bottom: 1px solid #767373;
+            margin-bottom: 30px;
+        }
+
+        .hero-tab {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            color: #aaa;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 14px;
+            border-right: 1px solid #807979;
+            background: #f9f9f9;
+        }
+        .hero-tab:first-child {
+            color: var(--primary-blue);
+        }
+        .hero-tab .num {
+            background: #999;
+            color: white;
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            margin-right: 10px;
+            font-size: 12px;
+        }
+        .hero-tab:first-child .num {
+            background: var(--primary-blue);
+        }
+
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .about-img, .ceo-img {
+            background-color: #ddd;
+            height: 120px;
+            float: left;
+            margin-right: 15px;
+            margin-bottom: 5px;
+        }
+        .about-img { width: 120px; }
+        .ceo-img { width: 100px; height: 100px; }
+
+        .quote {
+            font-style: italic;
+            color: #777;
+        }
+        .signature {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+            border-top: 1px dashed #ccc; 
+            padding-top: 30px;
+        }
+
+         
+        .team-item {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        .team-thumb {
+            width: 50px;
+            height: 40px;
+            background: #ddd;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        .team-info h4 {
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .team-info p {
+            font-size: 10px;
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        
+        .clients-section {
+            margin-bottom: 50px;
+            border-top: 1px dashed #ccc;
+            padding-top: 20px;
+        }
+        .clients-logos {
+            display: flex;
+            justify-content: space-between;
+            opacity: 0.5;
+        }
+        .client-logo {
+            width: 200px;
+            height: 80px;
+            max-width: 150%;
+            display: block;
+            margin: 1%;
+            border: 20px;
+        }
+
+        
+        footer {
+            background-color: var(--footer-bg);
+            color: #ccc;
+            padding: 40px 0;
+            border-top: 5px solid #666;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .footer-col p, .footer-col li {
+            font-size: 11px;
+            color: #fefefe;
+            margin-bottom: 8px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 5px;
+        }
+        .social-box {
+            width: 24px;
+            height: 24px;
+            background: #7e7d7d;
+        }
+        .social-box:first-child { background: #4899ab; } 
+        .footer-logo {
+            font-size: 20px;
+            color: #fcf9f9;
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            justify-content: flex-end;
+        }
+        .footer-logo-box {
+            width: 15px;
+            height: 15px;
+            margin-right: 5px;
+        }
+        .copyright {
+            text-align: right;
+            font-size: 10px;
+        }
+        .footer-bottom {
+            padding: 20px
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-box"></div> Медицинский центр OLIMP
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Поиск">
+                <button>GO</button>
+            </div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#">Главное</a></li>
+                <li><a href="#">Услуги</a></li>
+                <li><a href="#">Запись</a></li>
+                <li><a href="#">Медкарта</a></li>
+                <li><a href="#">Поддержка</a></li>
+                <li><a href="#">...</a></li>
+            </ul>
+        </nav>
+
+        <section class="hero" style="background: url('https://img.freepik.com/free-photo/nobody-emergency-hospital-ward-healthcare-facility-intensive-care-surgery-recovery-emp_482257-3436.jpg?semt=ais_hybrid&w=740&q=80') center/cover no-repeat; min-height: 500px; display: flex; align-items: center; color: white">
+            <h1> <p style="font-size: 40px; color: #e2dede;">наши двери всегда открыты</p></h1> 
+            <p style="font-size: 18px; color: #e2dede;">Ваше здоровье –  в наших руках!</p>
+        </section>
+
+        <div class="hero-tabs">
+            <div class="hero-tab"><span class="num">1</span> Стоматолог</div>
+            <div class="hero-tab"><span class="num">2</span> Терапевт</div>
+            <div class="hero-tab"><span class="num">3</span> Педиатор</div>
+            <div class="hero-tab"><span class="num">4</span> Хирург</div>
+        </div>
+
+        <div class="grid-2">
+            <div>
+                <h3>Имплонтация всей челюсти</h3>
+                <div class="about-img"><img src="https://lazuritclinic.ru/wp-content/uploads/2025/05/Протез-Мартыненки-ГЛАВНОЕ-585x585.jpg"></div>
+                <p>Протез не давит. Идеально сидит и не ощущается. Возвращаются естественные пропорции лица.</p>
+<p>Изготавливаем протез с учётом анатомических особенностей вашей челюсти и прикуса.  Поэтому он сразу садится как влитой и не мешает вам. Протез не отличить от своих зубов. Ювелирно повторяем цвет, прозрачность, борозды и бугры натуральных зубов</p>
+                <a href="#" class="read-more">Read more</a>
+            </div>
+            <div>
+                <h3>установка брекетов</h3>
+                <div class="ceo-img"><img src="https://полныйпорядок.рф/wp-content/uploads/2024/12/1_5fcbb3d3b08d6.jpg"></div>
+                <p class="quote">Здесь представлены результаты лечения на керамических, сапфировых, металлических, лигатурных и самолигирующих брекет системах. Примерный срок лечения, лечащий врач назначает на первой бесплатной консультации.</p>
+                <span class="signature">Read more</span>
+            </div>
+        </div>
+
+        <div class="grid-3">
+            <div>
+                <h3>Services</h3>
+                <p>Мы проводим лечение дистального, мезиального, открытого, глубокого и других видов прикуса, ставим на место ретинированные зубы — например, клыки, и осуществляем много других видов манипуляций с использованием самых современных методик в оказании помощи взрослым и детям.</p>
+                <p> В основе нашей клиники лежит стремление к совершенству, которую обеспечивают наши высококвалифицированные специалисты, которые используют самые передовые технологии и методы лечения. Наши врачи постоянно повышают свою квалификацию и внедряют инновационные подходы, чтобы обеспечить высочайший уровень заботы о наших пациентах.</p>
+                <a href="#" class="read-more">Read more</a>
+            </div>
+            
+            <div>
+                <h3>Our Teams</h3>
+                <div class="team-item">
+                    <div class="team-thumb"><img src="https://img.freepik.com/premium-photo/portrait-female-medical-doctor-around-40-years-old_1000823-15789.jpg"></div>
+                    <div class="team-info">
+                        <h5>Гудзаева Стелла
+Евгеньевна</h5>
+                        <p> Ортодонт </p>
+<p>Стаж 15 Лет</p>
+<p>Отзывов: 98</p>
+                    </div>
+                </div>
+                <div class="team-item">
+                    <div class="team-thumb"><img src="https://png.pngtree.com/png-clipart/20240406/original/pngtree-male-doctor-photo-png-image_14764635.png">
+</div>
+                    <div class="team-info">
+                        <h5>Карпенко Глеб
+Валерьевич</h5>
+                        <p>Ортодонт,</p>
+<p>Стоматолог-гигиенист.</p>
+                        <p>Стаж 23 года</p>
+<p>Отзывов: 46</p>
+                    </div>
+                </div>
+                <div class="team-item">
+                    <div class="team-thumb"><img src="https://www.shutterstock.com/image-photo/man-arab-doctor-stand-holding-600nw-2653251063.jpg"></div>
+                    <div class="team-info">
+                        <h5>Амиров Роман
+Константинович</h5>
+                        <p>Врач пародонтолог,</p>
+                       <p>консультант. </p> 
+                        <p>Стаж 43 года </p>
+<p>Отзывов: 33</p>
+                    </div>
+                </div>
+                <img src="https://avatars.mds.yandex.net/get-altay/5509094/2a0000017cb01fe24734f89d33231558721b/orig">
+            </div>
+
+            <div>
+                <h3>24/7 Support</h3>
+                <p>Мы обеспечиваем комплексную поддержку пациентов на каждом этапе лечения: Круглосуточная линия заботы:
+Помощь и консультации 24/7.   Цифровая платформа: Доступ к медицинской документации и онлайн-консультациям.</p>
+                <p> Ваше здоровье и комфорт - наш главный приоритет. Ощутите заботу, которая действительно важна.</p>
+                <a href="#" class="read-more">Read more</a>
+            </div>
+        </div>
+
+        <section class="clients-section">
+            <h3>Отзывы:</h3>
+            <h4>Фото:</h4>
+            <div class="team-item">
+                <div class="client-logo"><img src="https://fdental.ru/upload/000/u2/9/d/bezmetallovaja-keramika-photo-normal.jpg"></div>
+                <div class="client-logo"><img src="https://prodoctorov.ru/media/photo/moskva/lpuimage/21577/148081-bolnica-moniki_l.jpg"></div>
+                <div class="client-logo"><img src="https://ludent.ru/wp-content/uploads/2016/10/photo_41_3597-1024x857.jpg"></div>
+                <div class="client-logo"><img src="https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/3008673/MAk9CGMoe7EkuledkmEG8w.jpg"></div>
+                <div class="client-logo"><img src="https://artis-dental.ru/wp-content/uploads/2023/06/stom-artis.jpg"></div>
+            </div>
+            
+        </section>
+        <h4>Читать далее...</h4>
+
+    </div> <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Twitter Feed</h4>
+                <p><strong>23 oct</strong><br>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Карта сайта</h4>
+                <div style="display: flex; gap: 20px;">
+                    <ul>
+                        <li><a href="#">Главное</a></li>
+                        <li><a href="#">Услуги</a></li>
+                        <li><a href="#">Запись</a></li>
+                    </ul>
+                    <ul>
+                        <li><a href="#">Медкарта</a></li>
+                        <li><a href="#">Поддержка</a></li>
+                        <li><a href="#">Далее...</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Социальные сети</h4>
+                <div class="social-icons">
+                    <div class="social-box"><img src="https://img.freepik.com/premium-photo/whatsapp-logo_1080029-96.jpg?semt=ais_hybrid&w=740"></div>
+                    <div class="social-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Telegram_2019_Logo.svg/1024px-Telegram_2019_Logo.svg.png"></div>
+                    <div class="social-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Instagram_logo_2022.svg/1200px-Instagram_logo_2022.svg.png"></div>
+                    <div class="social-box"><img src="https://i.pinimg.com/originals/57/4a/21/574a2105587710ef3b684afbed58fb62.png"></div>
+                </div>
+            </div>
+
+            <div class="footer-col" style="text-align: right;">
+                <div class="footer-logo">
+                    <div class="footer-logo-box"></div> whitesquare
+                </div>
+                <p class="copyright">Copyright © 2012 Whitesquare.<br>A pcklab creation</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+             <h5>Отправляя свои данные через формы данного сайта, вы соглашаетесь с Политикой в отношении обработки персональных данных.</h5>
+        </div>
+           
+    </footer>
+
+</body>
+</html>
